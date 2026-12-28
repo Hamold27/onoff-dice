@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>ONOFF DICE 骰子開關檯燈</title>
+<meta name="claude:search" content="ONOFF DICE 骰子開關檯燈的互動作品網站。靠近檯燈，螢幕出現隨機數字，把兩顆骰子擲進底座，總和大於數字燈才會亮。第一屏是可以操作的 3D 檯燈，往下是玩法、照片與構造。白色檯燈、黑白線稿風格。Dice lamp, interactive product portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="擲贏了，燈才會亮。用兩顆骰子開燈的檯燈，可以直接在網頁上玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ONOFF DICE 骰子開關檯燈">
+<meta property="og:description" content="擲贏了，燈才會亮。用兩顆骰子開燈的檯燈，可以直接在網頁上玩。">
+<meta property="og:image" content="https://hamold27.github.io/onoff-dice/img/lamp.jpg"><meta property="og:url" content="https://hamold27.github.io/onoff-dice/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23fff' stroke='%23141414' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<section id="play" aria-label="互動檯燈">
+  <div id="stage"><p id="msg">正在載入檯燈…</p></div>
+  <div id="tags"></div>
+  <header><h1>ONOFF DICE</h1><p>骰子開關檯燈</p></header>
+  <div id="views"><button id="v-all">整盞燈</button><button id="v-dish">底座</button><button id="v-eye">鏡頭視角</button><button id="sound"></button><button id="power"></button></div>
+  <div id="bar"><div id="eq" aria-hidden="true"><span>? &gt; ?</span></div><p id="say" role="status">靠近檯燈，看看今天要贏過幾點。</p><button id="act" disabled>靠近檯燈</button></div>
+</section>
+
+<main>
+<section class="lead"><p>這盞燈沒有一按就亮的開關。<br>想開燈，要先擲贏它。</p></section>
+
+<section class="wrap" id="how"><h2>玩法</h2>
+<ol class="steps">
+<li><img src="img/step1.png" width="500" height="740" alt="檯燈螢幕顯示數字 7"><b>1</b><p>靠近檯燈，螢幕出現隨機數字</p></li>
+<li><img src="img/step2.png" width="500" height="740" alt="兩顆骰子落進底座"><b>2</b><p>把兩顆骰子擲進底座</p></li>
+<li><img src="img/step3.png" width="500" height="740" alt="5 加 4 等於 9，大於 7，燈亮"><b>3</b><p>大於隨機數字，檯燈亮起</p></li>
+<li><img src="img/step4.png" width="500" height="740" alt="2 加 3 等於 5，沒有大於 7，燈不亮"><b>&nbsp;</b><p>沒有大於，檯燈不亮</p></li>
+</ol></section>
+
+<section class="photos"><img src="img/lamp.jpg" width="1200" height="1500" alt="白色檯燈全景，燈罩上有方形螢幕窗，底座裡有兩顆骰子"><img src="img/base.jpg" width="1200" height="1500" loading="lazy" alt="底座近照，弧面凹槽裡有兩顆骰子"><img src="img/front.jpg" width="1200" height="1500" loading="lazy" alt="檯燈正面"></section>
+
+<section class="wrap" id="build"><h2>底座就是骰盤</h2>
+<p class="text">整片頂面是往下凹的弧面，最低點在鏡頭正下方，骰子會停在鏡頭看得到的地方。燈罩裡的鏡頭往下讀點數，結果決定燈亮不亮。</p>
+<div class="cols">
+<dl><div><dt>全高</dt><dd>29 cm</dd></div><div><dt>燈罩</dt><dd>直徑 15 cm</dd></div><div><dt>底座</dt><dd>直徑 12 cm，高 3.1 cm</dd></div><div><dt>弧面</dt><dd>深 1 cm</dd></div><div><dt>材質</dt><dd>PLA，3D 列印</dd></div></dl>
+<dl><div><dt>讀點數</dt><dd>ESP32-S3-CAM 鏡頭</dd></div><div><dt>出數字</dt><dd>0.96 吋 OLED 螢幕</dd></div><div><dt>知道你靠近</dt><dd>人體紅外線感測器</dd></div><div><dt>發光</dt><dd>WS2812 燈條</dd></div><div><dt>供電</dt><dd>18650 充電電池</dd></div></dl>
+</div></section>
+</main>
+<footer><div class="wrap"><strong>ONOFF</strong><p>六盞開關檯燈系列：骰子、反轉、害羞、蠟燭、鎖、隔空手勢。</p><a href="#play">再擲一次</a><small>網頁上的檯燈是互動模擬，骰子的滾動和燈光為示意。照片為 3D 算圖。</small></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body></html>
